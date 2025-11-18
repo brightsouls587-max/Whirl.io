@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://c22egxmdg7ftb"]
+
+[ext_resource type="Script" uid="uid://dh4kc7mhikcmx" path="res://Food.gd" id="1_8txok"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_4x0hx"]
+radius = 50.0
+height = 100.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8txok"]
+radius = 50.0
+
+[node name="Food" type="Area2D"]
+texture_repeat = 2
+script = ExtResource("1_8txok")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="."]
+modulate = Color(0, 1, 1, 1)
+mesh = SubResource("SphereMesh_4x0hx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_8txok")

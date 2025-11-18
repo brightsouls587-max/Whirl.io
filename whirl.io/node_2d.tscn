@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3 uid="uid://b7dabtl25w0l2"]
+
+[ext_resource type="Script" uid="uid://ctdtd8832c1y2" path="res://player.gd" id="1_0e48y"]
+[ext_resource type="Script" uid="uid://cv7tnwened6wv" path="res://food_spawner.gd" id="2_epypp"]
+[ext_resource type="PackedScene" uid="uid://c22egxmdg7ftb" path="res://food.tscn" id="3_0hol4"]
+[ext_resource type="Texture2D" uid="uid://cpp85ewi8w3kk" path="res://THE grid.png" id="4_q6r6c"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_y32ns"]
+radius = 50.0
+height = 100.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wtcfe"]
+radius = 50.0
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Player" type="Node2D" parent="."]
+scale = Vector2(1.935, 1.935)
+script = ExtResource("1_0e48y")
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+zoom = Vector2(0.01, 0.01)
+position_smoothing_enabled = true
+rotation_smoothing_enabled = true
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Player"]
+modulate = Color(0, 1, 1, 1)
+mesh = SubResource("SphereMesh_y32ns")
+
+[node name="Area2D" type="Area2D" parent="Player/MeshInstance2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/MeshInstance2D/Area2D"]
+shape = SubResource("CircleShape2D_wtcfe")
+
+[node name="FoodSpawner" type="Node2D" parent="."]
+script = ExtResource("2_epypp")
+food = ExtResource("3_0hol4")
+
+[node name="TheGrid" type="Sprite2D" parent="."]
+show_behind_parent = true
+texture_filter = 2
+texture_repeat = 2
+position = Vector2(-1, -3)
+texture = ExtResource("4_q6r6c")
+region_enabled = true
+region_rect = Rect2(0, 0, 13000, 13000)
